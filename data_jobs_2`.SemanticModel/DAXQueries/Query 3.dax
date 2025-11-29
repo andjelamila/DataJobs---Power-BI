@@ -1,0 +1,9 @@
+DEFINE
+    MEASURE '_Measures'[Median Yearly Salary] = MEDIAN(job_postings_fact[salary_year_avg]) 
+
+// calculates median yearly salary
+
+EVALUATE
+    SUMMARIZECOLUMNS(
+        "Median Yearly Salary", [Median Yearly Salary]
+    )

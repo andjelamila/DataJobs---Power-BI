@@ -1,0 +1,31 @@
+table funnel_data
+	lineageTag: bb6e7950-177c-4506-a21a-5f549db0f558
+
+	column Stage
+		dataType: string
+		lineageTag: b1658816-b0ea-414d-b35e-cd836a95289e
+		summarizeBy: none
+		sourceColumn: Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Applicants
+		dataType: int64
+		formatString: 0
+		lineageTag: 5518abb4-fe6f-434b-978f-a81d1ff7891c
+		summarizeBy: sum
+		sourceColumn: Applicants
+
+		annotation SummarizationSetBy = Automatic
+
+	partition funnel_data = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCstMLU9R8MpPUgjILy7JzEsvVtJRMjUwMFCK1YlWcs7JTM5OTVGIUXIsKMipjFECShpbQCWDSxKLSoCSIKnM5MTMkvw8oLSRJUy6NCk3swSoACRoBBX0zCtJLSoD2gkWNoWKemQWgfmGRkB+LAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Stage = _t, Applicants = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Stage", type text}, {"Applicants", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

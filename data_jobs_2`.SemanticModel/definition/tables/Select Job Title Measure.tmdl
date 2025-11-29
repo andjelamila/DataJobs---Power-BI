@@ -1,0 +1,48 @@
+table 'Select Job Title Measure'
+	lineageTag: 5a16f4ee-fcdb-4cf6-8851-20388877ea34
+
+	column 'Select Job Title Measure'
+		lineageTag: 2fcb585a-4417-4019-891c-60d9d057671f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Select Job Title Measure Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Select Job Title Measure Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Job Title Measure Fields'
+		isHidden
+		lineageTag: 8bbac7fa-ee84-429f-9285-71e95cdf2268
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Select Job Title Measure Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Job Title Measure Order'
+		isHidden
+		formatString: 0
+		lineageTag: a4aad74a-9984-442c-b377-19af45a84515
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Select Job Title Measure' = calculated
+		mode: import
+		source =
+				{
+				    ("Median Hourly Salary", NAMEOF('_Measures'[Median Hourly Salary]), 0),
+				    ("Median Yearly Salary", NAMEOF('_Measures'[Median Yearly Salary]), 1)
+				}
+
+	annotation PBI_Id = 817f1db2561c4035afcd5403d3845b10
+

@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["_star_schema_files","skills_dim","skills_job_dim","job_postings_fact","company_dim","schedule_dim"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table DateTableTemplate_57c78f43-9532-49cb-b397-e26310ec85b3
+ref table skills_dim
+ref table skills_job_dim
+ref table job_postings_fact
+ref table LocalDateTable_7eaf319e-bb67-4591-b95f-595110221992
+ref table company_dim
+ref table schedule_dim
+ref table date_dim
+ref table _Measures
+ref table 'Select Category'
+ref table 'Select Measure'
+ref table 'Select Deduction Rate'
+ref table 'Select Skill Measure'
+ref table 'Select Job Title Measure'
+
+ref cultureInfo en-US
+

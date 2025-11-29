@@ -1,0 +1,48 @@
+table 'Select Skill Measure'
+	lineageTag: 10faaa9d-801a-4dc1-b31f-49b751ce434b
+
+	column 'Select Skill Measure'
+		lineageTag: 3fc0ee83-bd68-4ea8-a590-7ae87c80faf8
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Select Skill Measure Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Select Skill Measure Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Skill Measure Fields'
+		isHidden
+		lineageTag: 045deafe-60f1-44d2-b848-9c4d28a4f9f6
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Select Skill Measure Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Skill Measure Order'
+		isHidden
+		formatString: 0
+		lineageTag: 0f39322d-e034-4070-9b78-18567725f1e9
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Select Skill Measure' = calculated
+		mode: import
+		source =
+				{
+				    ("Job Percent", NAMEOF('_Measures'[Job Percent]), 0),
+				    ("Job Count", NAMEOF('_Measures'[Job Count]), 1)
+				}
+
+	annotation PBI_Id = e38ecdb3bb604702a9634051f2ac3345
+

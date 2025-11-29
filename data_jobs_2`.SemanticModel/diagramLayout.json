@@ -1,0 +1,177 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1695.199951171875,
+        "y": 192
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 1029.9885834838415
+          },
+          "nodeIndex": "company_dim",
+          "nodeLineageTag": "5ec32421-8613-44df-8ee4-744c9ed08b43",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 333,
+            "y": 845.86973781702977
+          },
+          "nodeIndex": "job_postings_fact",
+          "nodeLineageTag": "28b82f43-d0b5-4b37-8f70-602151eee953",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 676,
+            "y": 1068.8697378170298
+          },
+          "nodeIndex": "skills_dim",
+          "nodeLineageTag": "6b205f26-936e-4091-a9f6-7620d01f9315",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 675,
+            "y": 819.86973781702977
+          },
+          "nodeIndex": "skills_job_dim",
+          "nodeLineageTag": "a63b80a6-000e-4bf1-bbd3-28c4e42a6cd1",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 810.5661133572678
+          },
+          "nodeIndex": "schedule_dim",
+          "nodeLineageTag": "6587d14e-d964-4b93-be9f-b7cc2ed102a8",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 363.59999465942383,
+            "y": 1175.7327851101975
+          },
+          "nodeIndex": "date_dim",
+          "nodeLineageTag": "45f163fd-7967-438f-926d-cbc218011601",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 960,
+            "y": 935.332604268197
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1244,
+            "y": 887.06154806127711
+          },
+          "nodeIndex": "Select Category",
+          "nodeLineageTag": "e0ff2b6d-9af4-415f-bad2-017a3585465b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1528,
+            "y": 822.01759747504934
+          },
+          "nodeIndex": "Select Measure",
+          "nodeLineageTag": "6cb7daf4-75ee-44ab-bb9d-119cc9689fef",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1812,
+            "y": 688.45167159570769
+          },
+          "nodeIndex": "Select Deduction Rate",
+          "nodeLineageTag": "d16d3572-0b96-41cf-975b-6c7000228717",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2096,
+            "y": 639.16000365747527
+          },
+          "nodeIndex": "Select Skill Measure",
+          "nodeLineageTag": "10faaa9d-801a-4dc1-b31f-49b751ce434b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2380,
+            "y": 505.33972527885294
+          },
+          "nodeIndex": "Select Job Title Measure",
+          "nodeLineageTag": "5a16f4ee-fcdb-4cf6-8851-20388877ea34",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

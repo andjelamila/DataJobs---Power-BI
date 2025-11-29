@@ -1,0 +1,48 @@
+table 'Select Measure'
+	lineageTag: 6cb7daf4-75ee-44ab-bb9d-119cc9689fef
+
+	column 'Select Measure'
+		lineageTag: 6da246c7-cb4e-463b-a011-22a56da1e1c7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Select Measure Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Select Measure Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Measure Fields'
+		isHidden
+		lineageTag: 7369d25a-8af0-46ed-840b-03bad812cf3d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Select Measure Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Measure Order'
+		isHidden
+		formatString: 0
+		lineageTag: b8b22c95-a995-415c-9319-43e4cf9ac080
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Select Measure' = calculated
+		mode: import
+		source =
+				{
+				    ("Job Count", NAMEOF('_Measures'[Job Count]), 0),
+				    ("Median Yearly Salary", NAMEOF('_Measures'[Median Yearly Salary]), 1)
+				}
+
+	annotation PBI_Id = 1741fc6ae6f04b53a3d5cc55436dc1ea
+

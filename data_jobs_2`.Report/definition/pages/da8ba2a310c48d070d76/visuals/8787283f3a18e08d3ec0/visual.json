@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "8787283f3a18e08d3ec0",
+  "position": {
+    "x": 650.4309954940619,
+    "y": 360.89314728889934,
+    "z": 2000,
+    "height": 359.52092999882746,
+    "width": 629.847736142984,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "skills_dim"
+                    }
+                  },
+                  "Property": "skills"
+                }
+              },
+              "queryRef": "skills_dim.skills",
+              "nativeQueryRef": "skills",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Yearly Salary"
+                }
+              },
+              "queryRef": "job_postings_fact.Median Yearly Salary",
+              "nativeQueryRef": "Median Yearly Salary"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Median Yearly Salary"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

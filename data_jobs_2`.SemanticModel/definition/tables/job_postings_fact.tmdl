@@ -1,0 +1,219 @@
+table job_postings_fact
+	lineageTag: 28b82f43-d0b5-4b37-8f70-602151eee953
+
+	column job_id
+		dataType: int64
+		formatString: 0
+		lineageTag: db72e404-2774-44ef-908f-b43b413cded2
+		summarizeBy: none
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8701e7c9-4f0b-4e07-88e5-d44ed1dbd9f2
+		summarizeBy: none
+		sourceColumn: company_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title_short
+		dataType: string
+		lineageTag: 2df31b0b-e5ba-46fe-9e09-0b0828949691
+		summarizeBy: none
+		sourceColumn: job_title_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title
+		dataType: string
+		lineageTag: 82017f5d-6912-40e8-a0c6-dec18bddf7b3
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_location
+		dataType: string
+		lineageTag: 31d7744d-578c-4ad9-b2c9-011117115926
+		summarizeBy: none
+		sourceColumn: job_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_via
+		dataType: string
+		lineageTag: d6700203-d583-4ea7-acc6-4465e5d13aad
+		summarizeBy: none
+		sourceColumn: job_via
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_schedule_type
+		dataType: string
+		lineageTag: 3174c16a-6242-42f3-9f28-bedbbfcf6a4a
+		summarizeBy: none
+		sourceColumn: job_schedule_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_work_from_home
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e9cedcc8-f481-423d-ab7c-eec091096fa4
+		summarizeBy: none
+		sourceColumn: job_work_from_home
+
+		annotation SummarizationSetBy = Automatic
+
+	column search_location
+		dataType: string
+		lineageTag: be1c77a8-32ca-46ee-af23-5886ee76d511
+		summarizeBy: none
+		sourceColumn: search_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_posted_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9b9ecea1-34bd-4f9c-8854-287ce5989e56
+		summarizeBy: none
+		sourceColumn: job_posted_datetime
+
+		variation Variation
+			isDefault
+			relationship: 58e547ea-e547-4f7c-8b1b-8d480f89c62f
+			defaultHierarchy: LocalDateTable_7eaf319e-bb67-4591-b95f-595110221992.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_no_degree_mention
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: afb60b31-52a9-4e78-94aa-d93164e6a427
+		summarizeBy: none
+		sourceColumn: job_no_degree_mention
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_health_insurance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eea75417-f969-4725-b22e-ab5cd70ec23b
+		summarizeBy: none
+		sourceColumn: job_health_insurance
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_country
+		dataType: string
+		lineageTag: 1c496aad-6068-425a-9390-63481852bfdb
+		summarizeBy: none
+		sourceColumn: job_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_rate
+		dataType: string
+		lineageTag: aa2e6a60-0d61-402e-a795-86f43ac640c8
+		summarizeBy: none
+		sourceColumn: salary_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_year_avg
+		dataType: int64
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 1921bc08-fe47-4c21-9715-dd116873fa00
+		summarizeBy: sum
+		sourceColumn: salary_year_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_hour_avg
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 68bbb3b2-07e9-41e6-a0e9-b67b4cc95659
+		summarizeBy: sum
+		sourceColumn: salary_hour_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_posted_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c6328f2-8b39-491b-b2a6-61ad1e9d63b2
+		summarizeBy: none
+		sourceColumn: job_posted_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column salary_hour_adjusted
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 8ef9528c-5076-4973-9f40-a1cfd6b3efd1
+		summarizeBy: sum
+		sourceColumn: salary_hour_adjusted
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_year_and_hour
+		dataType: int64
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0ddf0ff1-d92a-4034-9c00-b06d40efde5c
+		summarizeBy: sum
+		sourceColumn: salary_year_and_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_hour_group
+		dataType: string
+		lineageTag: 4381353d-ad6d-4303-b848-8a69350ff4bd
+		summarizeBy: none
+		sourceColumn: salary_hour_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week' = WEEKDAY(job_postings_fact[job_posted_date])
+		formatString: 0
+		lineageTag: d6df4101-8be7-4daf-ae50-4f795ba9d1db
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column skill_count = COUNTROWS(RELATEDTABLE(skills_job_dim))
+		formatString: #,0.00
+		lineageTag: ad1fcc4b-36f3-484c-8892-73c05688ac24
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition job_postings_fact = m
+		mode: import
+		source =
+				let
+				    Source = _star_schema_files,
+				    #"Z:\Developer\_Courses\Power_BI\Data\star_schema_files\_job_postings_fact csv" = Source{[#"Folder Path"="C:\Users\Andja\Desktop\power bi - luke b\Data\star_schema_files\",Name="job_postings_fact.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"Z:\Developer\_Courses\Power_BI\Data\star_schema_files\_job_postings_fact csv",[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"job_id", Int64.Type}, {"company_id", Int64.Type}, {"job_title_short", type text}, {"job_title", type text}, {"job_location", type text}, {"job_via", type text}, {"job_schedule_type", type text}, {"job_work_from_home", type logical}, {"search_location", type text}, {"job_posted_date", type datetime}, {"job_no_degree_mention", type logical}, {"job_health_insurance", type logical}, {"job_country", type text}, {"salary_rate", type text}, {"salary_year_avg", Int64.Type}, {"salary_hour_avg", type number}}),
+				    #"Inserted Date" = Table.AddColumn(#"Changed Type", "Date", each Date.From([job_posted_date]), type date),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Inserted Date",{"job_id", "company_id", "job_title_short", "job_title", "job_location", "job_via", "job_schedule_type", "job_work_from_home", "search_location", "Date", "job_posted_date", "job_no_degree_mention", "job_health_insurance", "job_country", "salary_rate", "salary_year_avg", "salary_hour_avg"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"job_posted_date", "job_posted_datetime"}, {"Date", "job_posted_date"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","via ","",Replacer.ReplaceText,{"job_via"}),
+				    #"Inserted Multiplication" = Table.AddColumn(#"Replaced Value", "salary_hour_adjusted", each [salary_hour_avg] * 2080, type number),
+				    #"Added Custom Column" = Table.AddColumn(#"Inserted Multiplication", "salary_year_and_hour", each Text.Combine({Text.From([salary_year_avg], "en-US"), Text.From([salary_hour_adjusted], "en-US")}), type text),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom Column",{{"salary_year_and_hour", Int64.Type}}),
+				    #"Inserted Range" = Table.AddColumn(#"Changed Type1", "salary_hour_group", each let rangeSize = 10, offset = 0, inclusive = false, rangeIndex = Number.RoundDown(([salary_hour_avg] - offset) / rangeSize) in Text.From(rangeIndex * rangeSize + offset, "en-US") & "-" & Text.From((rangeIndex + 1) * rangeSize + offset - (if inclusive then 1 else 0), "en-US"), type text)
+				in
+				    #"Inserted Range"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

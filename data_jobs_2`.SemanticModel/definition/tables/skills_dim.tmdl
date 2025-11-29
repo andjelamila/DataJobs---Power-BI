@@ -1,0 +1,51 @@
+table skills_dim
+	lineageTag: 6b205f26-936e-4091-a9f6-7620d01f9315
+
+	column skill_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dc4b594-a191-4098-9187-a869377bab18
+		summarizeBy: none
+		sourceColumn: skill_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 53ae0721-970d-4f65-a1f1-e3349c218f16
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column skills
+		dataType: string
+		lineageTag: ec403741-1ec1-43b1-845e-04eae7d9fed9
+		summarizeBy: none
+		sourceColumn: skills
+
+		annotation SummarizationSetBy = Automatic
+
+	partition skills_dim = m
+		mode: import
+		source =
+				let
+				    Source = _star_schema_files,
+				    #"Z:\Developer\_Courses\Power_BI\Data\star_schema_files\_skills_dim csv" = Source{[#"Folder Path"="C:\Users\Andja\Desktop\power bi - luke b\Data\star_schema_files\",Name="skills_dim.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"Z:\Developer\_Courses\Power_BI\Data\star_schema_files\_skills_dim csv",[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"skill_id", Int64.Type}, {"skills", type text}, {"type", type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Changed Type",{{"skills", Text.Proper, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Capitalized Each Word","Sql","SQL",Replacer.ReplaceText,{"skills"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","sql","SQL",Replacer.ReplaceText,{"skills"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Replaced Value1", "skills_clean", each if [skills] = "Nosql" then "NoSQL" else if [skills] = "Power Bi" then "Power BI" else if [skills] = "Aws" then "AWS" else if [skills] = "Gcp" then "GCP" else if [skills] = "Sas" then "SAS" else [skills]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Conditional Column",{"skills"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Removed Columns",{"skill_id", "skills_clean", "type"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"skills_clean", "skills"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

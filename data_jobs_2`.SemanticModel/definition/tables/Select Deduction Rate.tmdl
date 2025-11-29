@@ -1,0 +1,28 @@
+table 'Select Deduction Rate'
+	lineageTag: d16d3572-0b96-41cf-975b-6c7000228717
+
+	measure 'Select Deduction Rate Value' = SELECTEDVALUE('Select Deduction Rate'[Select Deduction Rate], 0.2)
+		lineageTag: 7f0cedbc-2dd0-4c6b-aadf-f8e1c992d798
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Select Deduction Rate'
+		lineageTag: 7897a1ba-edcc-44cb-9c22-76ace3d91590
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Select Deduction Rate' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.5, 0.1)
+
+	annotation PBI_Id = 3c93abe72fa049e88ad812a0b3451e66
+

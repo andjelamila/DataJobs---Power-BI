@@ -1,0 +1,11 @@
+expression _star_schema_files =
+		let
+		    Source = Folder.Files("C:\Users\Andja\Desktop\power bi - luke b\Data")
+		in
+		    Source
+	lineageTag: 82291a41-252a-4157-ba6f-8de9accb7af0
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

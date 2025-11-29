@@ -1,0 +1,108 @@
+table date_dim
+	lineageTag: 45f163fd-7967-438f-926d-cbc218011601
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 1006a141-d30b-4a17-9efd-2733e99a2f34
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 9608fd96-7d9d-4765-9b47-dbe112b91410
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key'
+		lineageTag: 64fa895c-5167-41bf-b142-6b247d453eb0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: d86e25b9-e3dd-483f-9ec9-1ce3230abea4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 5eb8a58e-1b66-450c-88ee-5f9d5336e574
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		lineageTag: a54de1e2-5d2c-4b40-8f57-d05b01ddcab5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: f81cd298-c3b6-406a-a776-266618b6e49c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week number'
+		formatString: 0
+		lineageTag: 32c29639-48e7-4557-ac37-d8b5962cdb28
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Name'
+		lineageTag: 9cb60440-f0a1-4952-a42c-8ddc7ba342a0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Num'
+		formatString: 0
+		lineageTag: e654e288-5e00-425c-8db0-524097affa79
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition date_dim = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDARAUTO(),
+				    "Date Key", FORMAT([Date],"YYYYMMDD"),
+				    "Month Number", MONTH([Date]),
+				    "Month Name", FORMAT([Date],"mmmm"),
+				    "Year",YEAR([Date]),
+				    "Month Year", FORMAT([Date],"YYYY-MM"),
+				    "Quarter", "Q" & FORMAT([Date], "Q"),
+				    "Week number", WEEKNUM([Date],2),
+				    "Weekday Name", FORMAT([Date],"dddd"),
+				    "Weekday Num", WEEKDAY([Date],2))
+
+	annotation PBI_Id = 38aac8fd959b4d26b10bb9937cec0241
+

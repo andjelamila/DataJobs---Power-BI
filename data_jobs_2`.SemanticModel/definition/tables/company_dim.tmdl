@@ -1,0 +1,60 @@
+table company_dim
+	lineageTag: 5ec32421-8613-44df-8ee4-744c9ed08b43
+
+	column company_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cb537322-f112-490d-9739-fc1810dacd95
+		summarizeBy: none
+		sourceColumn: company_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: b5764b1f-cfb1-4273-8b84-67afc70006dc
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column link
+		dataType: string
+		lineageTag: 5bb19767-c79b-43e5-a179-1fa1a24a5c5b
+		summarizeBy: none
+		sourceColumn: link
+
+		annotation SummarizationSetBy = Automatic
+
+	column link_google
+		dataType: string
+		lineageTag: 7f9bacce-c5b9-4f61-854b-42f35f3b1dac
+		summarizeBy: none
+		sourceColumn: link_google
+
+		annotation SummarizationSetBy = Automatic
+
+	column thumbnail
+		dataType: string
+		lineageTag: f69ff997-c8d2-4314-a702-11faba7d053d
+		summarizeBy: none
+		sourceColumn: thumbnail
+
+		annotation SummarizationSetBy = Automatic
+
+	partition company_dim = m
+		mode: import
+		source =
+				let
+				    Source = _star_schema_files,
+				    #"Z:\Developer\_Courses\Power_BI\Data\star_schema_files\_company_dim csv" = Source{[#"Folder Path"="C:\Users\Andja\Desktop\power bi - luke b\Data\star_schema_files\",Name="company_dim.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"Z:\Developer\_Courses\Power_BI\Data\star_schema_files\_company_dim csv",[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"company_id", Int64.Type}, {"name", type text}, {"link", type text}, {"link_google", type text}, {"thumbnail", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

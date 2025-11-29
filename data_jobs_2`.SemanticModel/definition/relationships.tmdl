@@ -1,0 +1,27 @@
+relationship 58e547ea-e547-4f7c-8b1b-8d480f89c62f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: job_postings_fact.job_posted_datetime
+	toColumn: LocalDateTable_7eaf319e-bb67-4591-b95f-595110221992.Date
+
+relationship ff20d462-0e3e-2b1d-503d-52643790aa78
+	crossFilteringBehavior: bothDirections
+	fromColumn: skills_job_dim.job_id
+	toColumn: job_postings_fact.job_id
+
+relationship bc102853-06fc-76e3-782e-046c6b50b35d
+	fromColumn: skills_job_dim.skill_id
+	toColumn: skills_dim.skill_id
+
+relationship 14878dc6-1b74-3ed5-6f0f-bc362c61dddc
+	fromColumn: job_postings_fact.company_id
+	toColumn: company_dim.company_id
+
+relationship AutoDetected_81d63f69-516f-45b4-8691-8073fdead746
+	crossFilteringBehavior: bothDirections
+	fromColumn: schedule_dim.job_id
+	toColumn: job_postings_fact.job_id
+
+relationship 9b22cc9a-54f5-f8db-8550-44240da6eb4d
+	fromColumn: job_postings_fact.job_posted_date
+	toColumn: date_dim.Date
+

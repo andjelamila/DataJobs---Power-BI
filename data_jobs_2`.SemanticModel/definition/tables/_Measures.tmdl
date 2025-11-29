@@ -1,0 +1,77 @@
+table _Measures
+	lineageTag: 36b06bc5-6bd1-40c2-91ea-f19c455c53ca
+
+	measure 'Job Count' = COUNT(job_postings_fact[job_title_short])
+		formatString: 0
+		lineageTag: f8f07c53-a53d-49f5-91da-016a4a054347
+
+	measure 'Median Yearly Salary' = ```
+			MEDIAN(job_postings_fact[salary_year_avg]) 
+			
+			// calculates median yearly salary
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cbfd3ef0-68a8-4dd5-b2c9-410034d2d9f0
+
+	measure 'Skill Count' =
+			COUNTROWS(skills_job_dim)
+			
+			 //total count of skills for job postings
+		formatString: #,0.00
+		lineageTag: 19f50cc9-d179-4a74-b6d5-3472873e562b
+
+	measure 'Skill Per Job' = [Skill Count]/[Job Count]
+		formatString: 0.0
+		lineageTag: 8b6f1e36-16a3-42b3-a4c7-2f1ced9c2d03
+
+	measure 'Grand Total Skill Count' =
+			CALCULATE(
+			    SUM(job_postings_fact[skill_count]),
+			    ALL(job_postings_fact))
+		formatString: #,0
+		lineageTag: eeda41a2-91e7-4b43-8521-bb24f70c7442
+
+	measure 'Median Yearly Salary (USD)' =
+			CALCULATE(
+			     MEDIAN(job_postings_fact[salary_year_avg]),
+			     job_postings_fact[job_country]="United States")
+		lineageTag: 9d68ebc3-04a9-4f59-9fa8-3738399cbe69
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Yearly Take Home Salary' =
+			
+			[Median Yearly Salary] * (1-'Select Deduction Rate'[Select Deduction Rate Value])
+		lineageTag: 5efe7e47-a0aa-4c7d-a154-ab859e513fc1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Hourly Salary' = MEDIAN(job_postings_fact[salary_hour_avg])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: bd1e406c-c1da-4ffb-9290-dca937ca12c1
+
+	measure 'Job Percent' =
+			
+			DIVIDE([Job Count],
+			        CALCULATE([Job Count],
+			         ALLSELECTED(skills_dim)))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 40021698-eac3-4795-bbce-842b1cb4c665
+
+	column Column
+		formatString: 0
+		lineageTag: 12b4e4b2-f6db-4d5d-b044-ab2ab507ceeb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = b1490d96112b4f75985aa7ef780c8295
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

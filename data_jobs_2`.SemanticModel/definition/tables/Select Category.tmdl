@@ -1,0 +1,50 @@
+table 'Select Category'
+	lineageTag: e0ff2b6d-9af4-415f-bad2-017a3585465b
+
+	column 'Select Category'
+		lineageTag: ff922ea7-6e19-4957-bfcc-625f278aedd3
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Select Category Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Select Category Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Category Fields'
+		isHidden
+		lineageTag: 26d0ade9-100d-45bc-9980-97f178ec476e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Select Category Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Category Order'
+		isHidden
+		formatString: 0
+		lineageTag: 9c3c4710-b366-4244-bd68-2752f4caf5ec
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Select Category' = calculated
+		mode: import
+		source =
+				{
+				    ("Job Title", NAMEOF('job_postings_fact'[job_title_short]), 0),
+				    ("Country", NAMEOF('job_postings_fact'[job_country]), 1),
+				    ("Skills", NAMEOF('skills_dim'[skills]), 2),
+				    ("Company", NAMEOF('company_dim'[name]), 3)
+				}
+
+	annotation PBI_Id = 859b86730c0d4d9f93bedde2b1baefb7
+

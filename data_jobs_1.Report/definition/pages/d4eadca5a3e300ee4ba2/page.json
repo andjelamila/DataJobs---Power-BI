@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "d4eadca5a3e300ee4ba2",
+  "displayName": "Common charts",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "b79f5e5eb2c00b809983",
+      "target": "aa3f1a85da68445a6084",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b79f5e5eb2c00b809983",
+      "target": "ac90e5412da71290e2a5",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b79f5e5eb2c00b809983",
+      "target": "8f092de0aa6217b82040",
+      "type": "DataFilter"
+    },
+    {
+      "source": "aa3f1a85da68445a6084",
+      "target": "ac90e5412da71290e2a5",
+      "type": "DataFilter"
+    },
+    {
+      "source": "aa3f1a85da68445a6084",
+      "target": "8f092de0aa6217b82040",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ac90e5412da71290e2a5",
+      "target": "8f092de0aa6217b82040",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8f092de0aa6217b82040",
+      "target": "ac90e5412da71290e2a5",
+      "type": "DataFilter"
+    }
+  ]
+}
