@@ -78,4 +78,4 @@ Highest Earning Roles: Machine Learning Engineer and Senior Data Scientist show 
 
 Lowest Earning Roles: Data Analyst and Data Scientist show the lowest median yearly salaries (around $100K and $125K, respectively, for this group).
 
-![Dashboard Screenshot](images/img3.png)
+![Dashboard Screenshot](images/img5.png)
