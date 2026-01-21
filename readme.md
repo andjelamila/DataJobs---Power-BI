@@ -2,7 +2,7 @@
 
 This README provides an overview of the key insights derived from the Data Jobs Dashboard visualizations, which utilize a dataset sourced from the Hugging Face repository by Luke Barousse. The dashboard offers a comprehensive look at the data job market, covering salary, job count, required skills, and global distribution.
 
-### 1. 📈 General Job Market Trends and Salary (Second Image)
+### 1. 📈 General Job Market Trends and Salary
 
 This view provides an overall look at the data jobs market and salary distribution across various roles.
 
@@ -56,7 +56,7 @@ This dashboard provides a detailed analysis of the Data Engineer role based on t
 
 ![Dashboard Screenshot](images/img2.png)
 
-### 3. 🛠️ Top Skills and Salary by Job Title (Third Image)
+### 3. 🛠️ Top Skills and Salary by Job Title
 
 This section focuses on the required skills and a comparative analysis of salary by job title.
 
@@ -78,4 +78,4 @@ Highest Earning Roles: Machine Learning Engineer and Senior Data Scientist show 
 
 Lowest Earning Roles: Data Analyst and Data Scientist show the lowest median yearly salaries (around $100K and $125K, respectively, for this group).
 
-![Dashboard Screenshot](images/img3.png)
+![Dashboard Screenshot](images/img5.png)
